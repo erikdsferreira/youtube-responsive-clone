@@ -1,0 +1,298 @@
+/* Remove as margens padrão do navegador e garante que o cálculo de largura inclua as bordas */
+* {
+    /* Zera a margem externa de todos os elementos */
+    margin: 0;
+    /* Zera o espaçamento interno padrão de todos os elementos */
+    padding: 0;
+    /* Faz com que padding e border não aumentem a largura total das caixas */
+    box-sizing: border-box;
+    /* Define a fonte padrão usada pelo YouTube */
+    font-family: Roboto, Arial, sans-serif;
+}
+
+/* Estiliza o corpo inteiro da página */
+body {
+    /* Aplica a cor de fundo escura oficial do YouTube (#0f0f0f) */
+    background-color: #0f0f0f;
+    /* Define a cor padrão dos textos da página como branco */
+    color: #ffffff;
+}
+
+/* Seleciona a barra principal do topo */
+.topo {
+    /* Ocupa 100% da largura da tela sem criar barra de rolagem horizontal */
+    width: 100%;
+    /* Define a altura padrão exata do cabeçalho do YouTube (56px) */
+    height: 56px;
+    /* Define o espaçamento interno: 0 em cima/baixo e 24px nas laterais */
+    padding: 0 24px;
+    /* Ativa o Flexbox para colocar os blocos (esquerda, centro, direita) lado a lado */
+    display: flex;
+    /* Alinha todos os itens no centro na vertical */
+    align-items: center;
+    /* Empurra os blocos para as extremidades, deixando o centro no meio */
+    justify-content: space-between;
+}
+
+/* Seleciona o bloco da esquerda (menu hambúrguer e logo) */
+.topo--left {
+    /* Ativa o Flexbox para alinhar o ícone de menu e a logo lado a lado */
+    display: flex;
+    /* Centraliza o ícone e a logo na vertical */
+    align-items: center;
+}
+
+/* Seleciona o ícone de menu hambúrguer à esquerda */
+.icone--left {
+    /* Define a cor do ícone de três risquinhos como branco */
+    color: #ffffff;
+    /* Define o tamanho do ícone */
+    font-size: 18px;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+
+/* Seleciona o bloco central (barra de pesquisa, botão e microfone) */
+.topo--center {
+    /* Ativa o Flexbox para alinhar o input, o botão de lupa e o microfone lado a lado */
+    display: flex;
+    /* Centraliza os elementos da busca na vertical */
+    align-items: center;
+    /* Faz o bloco central crescer para ocupar o espaço disponível no meio */
+    flex: 1;
+    /* Ajusta a largura máxima proporcional ao YouTube original (640px) */
+    max-width: 640px;
+}
+
+/* Seleciona o campo de texto onde o usuário digita a pesquisa */
+.search--topo {
+    /* Faz o campo de texto ocupar todo o espaço livre dentro do bloco central */
+    flex: 1;
+    /* Define a altura exata da barra de pesquisa */
+    height: 40px;
+    /* Define o espaçamento interno: 0 em cima/baixo e 16px nas laterais */
+    padding: 0 16px;
+    /* Define o tamanho da letra dentro da caixa de pesquisa */
+    font-size: 16px;
+    /* Define o fundo escuro interno do campo de pesquisa (#121212) */
+    background-color: #121212;
+    /* Define a cor do texto digitado pelo usuário como branco */
+    color: #ffffff;
+    /* Cria uma borda fina cinza escura ao redor do campo (#303030) */
+    border: 1px solid #303030;
+    /* Remove a borda do lado direito para não ficar uma linha dupla colada no botão */
+    border-right: none;
+    /* Arredonda APENAS os cantos superior-esquerdo e inferior-esquerdo (40px) */
+    border-radius: 40px 0 0 40px;
+    /* Define a cor azul do YouTube quando o usuário clica para digitar */
+    outline-color: #1c62b9;
+}
+
+/* Seleciona o ícone de teclado virtual dentro da barra */
+.keyboard--icon {
+    /* Puxa o ícone 32px para a esquerda para ele entrar dentro do campo de texto */
+    margin-left: -32px;
+    /* Adiciona 12px de espaço à direita para ele não colar no botão da lupa */
+    margin-right: 12px;
+    /* Define a cor cinza clara do ícone no tema escuro */
+    color: #aaaaaa;
+    /* Define o tamanho do ícone */
+    font-size: 16px;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Seleciona o botão da lupa ao lado do campo de pesquisa */
+.button--search {
+    /* Define a largura fixa do botão de lupa */
+    width: 64px;
+    /* Define a mesma altura de 40px do input */
+    height: 40px;
+    /* Cria a mesma borda fina cinza escura (#303030) */
+    border: 1px solid #303030;
+    /* Define o fundo cinza escuro característico do botão de busca (#222222) */
+    background-color: #222222;
+    /* Define a cor do ícone da lupa como branco */
+    color: #ffffff;
+    /* Define o tamanho do ícone da lupa */
+    font-size: 16px;
+    /* Arredonda APENAS os cantos superior-direito e inferior-direito (40px) */
+    border-radius: 0 40px 40px 0;
+    /* Transforma a setinha do mouse em "mãozinha" ao passar por cima */
+    cursor: pointer;
+}
+
+/* Seleciona o botão circular do microfone */
+.mic--topo {
+    /* Define a largura do círculo de fundo do microfone */
+    width: 40px;
+    /* Define a altura do círculo de fundo do microfone */
+    height: 40px;
+    /* Remove a borda padrão que todo botão HTML possui */
+    border: none;
+    /* Transforma o quadrado de 40x40px em um círculo perfeito */
+    border-radius: 50%;
+    /* Define o fundo cinza escuro do botão de microfone (#272727) */
+    background-color: #272727;
+    /* Adiciona um espaço de 16px à esquerda para separar do botão de lupa */
+    margin-left: 16px;
+    /* Define a cor do ícone como branco */
+    color: #ffffff;
+    /* Define o tamanho do ícone dentro do círculo */
+    font-size: 16px;
+    /* Ativa o Flexbox para centralizar o desenho do microfone dentro do círculo */
+    display: flex;
+    /* Centraliza o ícone na vertical */
+    align-items: center;
+    /* Centraliza o ícone na horizontal */
+    justify-content: center;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Seleciona o bloco da direita (botão Criar, sino e avatar) */
+.topo--rigth {
+    /* Ativa o Flexbox para colocar os três itens lado a lado */
+    display: flex;
+    /* Centraliza todos os itens na vertical */
+    align-items: center;
+    /* Cria um espaçamento automático de 12px entre cada item */
+    gap: 12px;
+}
+
+/* Seleciona o botão "+ Criar" */
+.btn--criar {
+    /* Ativa o Flexbox para alinhar o sinal de "+" e a palavra "Criar" lado a lado */
+    display: flex;
+    /* Centraliza o ícone e o texto na vertical */
+    align-items: center;
+    /* Cria um espaço de 8px entre o sinal de "+" e a palavra "Criar" */
+    gap: 8px;
+    /* Define a altura do botão */
+    height: 36px;
+    /* Define o espaçamento interno: 0 em cima/baixo e 16px nas laterais */
+    padding: 0 16px;
+    /* Remove a borda padrão do botão */
+    border: none;
+    /* Arredonda os cantos para formar uma pílula igual ao YouTube */
+    border-radius: 20px;
+    /* Define o fundo cinza escuro do botão Criar (#272727) */
+    background-color: #272727;
+    /* Define a cor do texto e do ícone como branco */
+    color: #ffffff;
+    /* Define o tamanho da letra */
+    font-size: 14px;
+    /* Deixa a fonte levemente em negrito (medium) */
+    font-weight: 500;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Seleciona o botão circular do sino de notificações */
+.btn--notificacao {
+    /* Define a largura do círculo */
+    width: 40px;
+    /* Define a altura do círculo */
+    height: 40px;
+    /* Remove a borda padrão do botão */
+    border: none;
+    /* Transforma o botão em um círculo perfeito */
+    border-radius: 50%;
+    /* Deixa o fundo transparente */
+    background-color: transparent;
+    /* Define a cor do sino como branco */
+    color: #ffffff;
+    /* Define o tamanho do ícone do sino */
+    font-size: 20px;
+    /* Ativa o Flexbox para centralizar o sino dentro do círculo */
+    display: flex;
+    /* Centraliza na vertical */
+    align-items: center;
+    /* Centraliza na horizontal */
+    justify-content: center;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Seleciona o círculo de perfil do usuário */
+.avatar--usuario {
+    /* Define a largura do círculo do perfil */
+    width: 32px;
+    /* Define a altura do círculo do perfil */
+    height: 32px;
+    /* Transforma o quadrado em um círculo perfeito */
+    border-radius: 50%;
+    /* Define a cor de fundo verde-azulada igual à sua imagem de referência */
+    background-color: #00897b;
+    /* Define a cor da letra "A" como branca */
+    color: #ffffff;
+    /* Define o tamanho da letra */
+    font-size: 15px;
+    /* Deixa a letra levemente em negrito */
+    font-weight: 500;
+    /* Ativa o Flexbox para centralizar a letra "A" no meio da bolinha */
+    display: flex;
+    /* Centraliza na vertical */
+    align-items: center;
+    /* Centraliza na horizontal */
+    justify-content: center;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Efeito quando o usuário passa o mouse sobre o botão da lupa */
+.button--search:hover {
+    /* Clareia levemente o fundo do botão no tema escuro */
+    background-color: #303030;
+}
+
+/* Efeito quando o usuário passa o mouse sobre o microfone ou o botão "+ Criar" */
+.mic--topo:hover,
+.btn--criar:hover {
+    /* Clareia levemente o fundo cinza escuro dos dois botões */
+    background-color: #3d3d3d;
+}
+
+/* Efeito quando o usuário passa o mouse sobre o sino de notificações */
+.btn--notificacao:hover {
+    /* Faz aparecer um círculo cinza escuro suave ao passar o mouse */
+    background-color: #272727;
+}
+
+/* Efeito quando o usuário passa o mouse sobre o ícone de teclado */
+.keyboard--icon:hover {
+    /* Deixa o ícone do teclado branco brilhante */
+    color: #ffffff;
+}
+
+/* Seleciona o bloco completo da logo (ícone + texto + BR) */
+/* Seleciona o bloco completo da logo (SVG + BR) */
+.logo--youtube {
+    /* Ativa o Flexbox para alinhar o SVG e a sigla "BR" lado a lado */
+    display: flex;
+    /* Alinha os itens no topo para que o "BR" fique no canto superior direito */
+    align-items: flex-start;
+    /* Adiciona 24px de espaço à esquerda para separar do menu hambúrguer */
+    margin-left: 24px;
+    /* Transforma o cursor em mãozinha ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Seleciona o desenho SVG completo da logo */
+.logo--svg {
+    /* Garante que o SVG não diminua caso a tela fique menor */
+    flex-shrink: 0;
+}
+
+/* Seleciona a sigla "BR" no canto da logo */
+.logo--pais {
+    /* Define a cor cinza clara discreta */
+    color: #aaaaaa;
+    /* Define um tamanho de letra bem pequeno */
+    font-size: 10px;
+    /* Empurra o "BR" levemente para cima para ficar exato */
+    margin-top: -4px;
+    /* Adiciona 4px de espaço à esquerda para não colar na letra "e" */
+    margin-left: 4px;
+}
