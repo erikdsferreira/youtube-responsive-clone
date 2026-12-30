@@ -908,6 +908,7 @@ body {
     height: calc(100vh - 56px);
     z-index: 200;       /* Fica na frente dos vídeos e das categorias */
     background-color: #0f0f0f;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.7);
 }
 
 .main-content {
@@ -923,10 +924,87 @@ body {
     padding-top: 16px;
 }
 
+/* Remove o quadrado branco do botão hambúrguer */
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.menu-btn:hover {
+    background-color: #272727;
+}
+
+/* Ajustes do topo no celular para não cortar nada */
+.topo {
+    padding: 0 12px;
+    gap: 8px;
+}
+
+.logo--youtube {
+    margin-left: 8px;
+}
+
+/* Esconde itens extras da direita no celular se estiverem estourando */
+.btn--criar span {
+    display: none; /* No celular mostra só o ícone + */
+}
+
+.keyboard--icon {
+    display: none; /* Teclado virtual não faz sentido no celular */
+}
+
 /* ===== TABLET (A PARTIR DE 768px) ===== */
 @media (min-width: 768px) {
     .videos-grid {
         grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Reduz o respiro lateral do topo para ganhar espaço */
+    .topo {
+        padding: 0 12px;
+    }
+
+    /* 2. Esconde o que só faz sentido no desktop dentro da busca */
+    .search--topo,
+    .keyboard--icon,
+    .mic--topo {
+        display: none;
+    }
+
+    /* 3. Faz o bloco central parar de esticar e ficar colado na direita */
+    .topo--center {
+        flex: 0;
+        margin-left: auto; /* Empurra a lupa para o canto direito */
+    }
+
+    /* 4. Transforma o botão da lupa em um ícone limpo (sem borda de caixa de texto) */
+    .button--search {
+        background: transparent;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+
+    /* 5. Esconde o botão "Create" no mobile para não apertar os ícones */
+    .btn--criar {
+        display: none;
+    }
+
+    /* 6. Aproxima o bloco da direita da lupa */
+    .topo--rigth {
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 }
 
