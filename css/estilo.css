@@ -909,6 +909,9 @@ body {
     z-index: 200;       /* Fica na frente dos vídeos e das categorias */
     background-color: #0f0f0f;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.7);
+    overflow-y: auto;              /* Permite rolar dentro do menu */
+    overscroll-behavior: contain;  /* Impede o scroll de vazar para o fundo */
+    touch-action: pan-y;           /* Libera o toque vertical só no menu */
 }
 
 .main-content {
@@ -958,6 +961,12 @@ body {
 
 .keyboard--icon {
     display: none; /* Teclado virtual não faz sentido no celular */
+}
+
+/* Trava a rolagem da página de fundo quando o menu estiver aberto */
+body.menu-aberto {
+  overflow: hidden;
+  touch-action: none; /* Ajuda a evitar o "scroll elástico" no celular */
 }
 
 /* ===== TABLET (A PARTIR DE 768px) ===== */

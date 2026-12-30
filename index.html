@@ -513,25 +513,25 @@
     </div>
     
     <script>
-    const toggleBtn = document.getElementById('toggle-explore');
-    const exploreMore = document.getElementById('explore-more');
-    const toggleLabel = document.getElementById('toggle-explore-label');
+        const toggleBtn = document.getElementById('toggle-explore');
+        const exploreMore = document.getElementById('explore-more');
+        const toggleLabel = document.getElementById('toggle-explore-label');
 
-    toggleBtn.addEventListener('click', () => {
-        const isOpen = exploreMore.classList.toggle('open');
-        toggleBtn.classList.toggle('open', isOpen);
-        toggleLabel.textContent = isOpen ? 'Show less' : 'Show more';
-    });
+        toggleBtn.addEventListener('click', () => {
+            const isOpen = exploreMore.classList.toggle('open');
+            toggleBtn.classList.toggle('open', isOpen);
+            toggleLabel.textContent = isOpen ? 'Show less' : 'Show more';
+        });
 
-    // Seleciona o botão do menu hambúrguer e a barra lateral
-    const menuBtn = document.getElementById('menu-btn');
-    const sidebar = document.querySelector('.sidebar');
+        // Seleciona o botão do menu hambúrguer e a barra lateral
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.querySelector('.sidebar');
 
-    // Abre e fecha a barra lateral ao clicar no botão
-    menuBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('open');
-    });
-
+        // Abre e fecha a barra lateral E trava/destrava o fundo
+        menuBtn.addEventListener('click', () => {
+            const estaAberto = sidebar.classList.toggle('open');
+            document.body.classList.toggle('menu-aberto', estaAberto);
+        });
     </script>
 
     
