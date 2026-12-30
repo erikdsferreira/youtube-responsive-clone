@@ -491,14 +491,50 @@
         <!-- Cria uma divisão para organizar os elementos da parte direita do topo -->
 
         <!-- Cria uma divisão para organizar os elementos da parte direita do topo -->
+<!-- Cria uma divisão para organizar os elementos da parte direita do topo -->
         <div class="topo--rigth">
             <!-- Botão em formato de pílula com sinal de mais e texto "Criar" -->
-            <button class="btn--criar">
-                <!-- Ícone de soma (+) do Font Awesome -->
-                <i class="fa-solid fa-plus"></i>
-                <!-- Texto do botão -->
-                <span>Create</span>
-            </button>
+            <div class="criar-container">
+                <button class="btn--criar" id="btn-criar" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Criar</span>
+                </button>
+
+                <div class="criar-dropdown" id="criar-dropdown">
+                    <!-- Enviar vídeo (Retângulo com play) -->
+                    <a href="#" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="5" width="19" height="14" rx="2" ry="2"></rect>
+                            <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+                        </svg>
+                        <span>Enviar vídeo</span>
+                    </a>
+
+                    <!-- Transmitir ao vivo (Antena / ondas) -->
+                    <a href="#" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+                            <path d="M8.5 8.5a5 5 0 0 0 0 7"></path>
+                            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                            <path d="M5.5 5.5a9.2 9.2 0 0 0 0 13"></path>
+                            <path d="M18.5 5.5a9.2 9.2 0 0 1 0 13"></path>
+                        </svg>
+                        <span>Transmitir ao vivo</span>
+                    </a>
+
+                    <!-- Criar postagem (Quadrado com lápis) -->
+                    <a href="#" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                        <span>Criar postagem</span>
+                    </a>
+                </div>
+            </div> <!-- <-- FALTAVA FECHAR ESSA DIV AQUI -->
 
             <!-- Botão circular que envolve o ícone de sino das notificações -->
             <button class="btn--notificacao">
@@ -532,6 +568,23 @@
             const estaAberto = sidebar.classList.toggle('open');
             document.body.classList.toggle('menu-aberto', estaAberto);
         });
+
+        // Dropdown do botão Criar (+)
+        const btnCriar = document.getElementById('btn-criar');
+        const criarDropdown = document.getElementById('criar-dropdown');
+
+        if (btnCriar && criarDropdown) {
+            btnCriar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                criarDropdown.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!btnCriar.contains(e.target) && !criarDropdown.contains(e.target)) {
+                    criarDropdown.classList.remove('open');
+                }
+            });
+        }
     </script>
 
     
