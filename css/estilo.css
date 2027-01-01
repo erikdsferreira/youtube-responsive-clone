@@ -1,933 +1,50 @@
-.header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 56px;
-    background-color: #0f0f0f;
-    z-index: 100;                   /* Mantém o topo sempre na frente */
-}
-
-/* Remove as margens padrão do navegador e garante que o cálculo de largura inclua as bordas */
+/* =========================================
+   1. RESET E ESTILOS GLOBAIS
+   ========================================= */
+/* border-box garante que padding e border não somem além da largura/altura definida */
 * {
-    /* Zera a margem externa de todos os elementos */
     margin: 0;
-    /* Zera o espaçamento interno padrão de todos os elementos */
     padding: 0;
-    /* Faz com que padding e border não aumentem a largura total das caixas */
     box-sizing: border-box;
-    /* Define a fonte padrão usada pelo YouTube */
     font-family: Roboto, Arial, sans-serif;
 }
 
-/* Estiliza o corpo inteiro da página */
 body {
-    /* Aplica a cor de fundo escura oficial do YouTube (#0f0f0f) */
     background-color: #0f0f0f;
-    /* Define a cor padrão dos textos da página como branco */
     color: #ffffff;
 }
 
-/* Seleciona a barra principal do topo */
+/* Impede a rolagem da página de fundo quando a sidebar mobile está aberta */
+body.menu-aberto {
+    overflow: hidden;
+    touch-action: none;
+}
+
+/* =========================================
+   2. CABEÇALHO FIXO (TOPO)
+   ========================================= */
+/* position: fixed mantém o topo sempre preso na tela; z-index alto evita ficar atrás de cards */
 .topo {
-    /* Fixa a barra no topo da tela, sempre visível mesmo ao rolar */
     position: fixed;
     top: 0;
     left: 0;
-    /* Ocupa 100% da largura da tela sem criar barra de rolagem horizontal */
     width: 100%;
-    /* Define a altura padrão exata do cabeçalho do YouTube (56px) */
     height: 56px;
-    /* Garante que o fundo escuro cubra o que passar atrás ao rolar */
     background-color: #0f0f0f;
-    /* Mantém o topo sempre na frente da sidebar e das categorias */
     z-index: 100;
-    /* Define o espaçamento interno: 0 em cima/baixo e 24px nas laterais */
-    padding: 0 24px;
-    /* Evita que o padding aumente a largura além de 100% */
-    box-sizing: border-box;
-    /* Ativa o Flexbox para colocar os blocos (esquerda, centro, direita) lado a lado */
+    padding: 0 12px;
     display: flex;
-    /* Alinha todos os itens no centro na vertical */
     align-items: center;
-    /* Empurra os blocos para as extremidades, deixando o centro no meio */
-    justify-content: space-between;
-}
-
-/* Seleciona o bloco da esquerda (menu hambúrguer e logo) */
-.topo--left {
-    /* Ativa o Flexbox para alinhar o ícone de menu e a logo lado a lado */
-    display: flex;
-    /* Centraliza o ícone e a logo na vertical */
-    align-items: center;
-}
-
-/* Seleciona o ícone de menu hambúrguer à esquerda */
-.icone--left {
-    /* Define a cor do ícone de três risquinhos como branco */
-    color: #ffffff;
-    /* Define o tamanho do ícone */
-    font-size: 18px;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-
-/* Seleciona o bloco central (barra de pesquisa, botão e microfone) */
-.topo--center {
-    /* Ativa o Flexbox para alinhar o input, o botão de lupa e o microfone lado a lado */
-    display: flex;
-    /* Centraliza os elementos da busca na vertical */
-    align-items: center;
-    /* Faz o bloco central crescer para ocupar o espaço disponível no meio */
-    flex: 1;
-    /* Ajusta a largura máxima proporcional ao YouTube original (640px) */
-    max-width: 640px;
-}
-
-/* Seleciona o campo de texto onde o usuário digita a pesquisa */
-.search--topo {
-    /* Faz o campo de texto ocupar todo o espaço livre dentro do bloco central */
-    flex: 1;
-    /* Define a altura exata da barra de pesquisa */
-    height: 40px;
-    /* Define o espaçamento interno: 0 em cima/baixo e 16px nas laterais */
-    padding: 0 16px;
-    /* Define o tamanho da letra dentro da caixa de pesquisa */
-    font-size: 16px;
-    /* Define o fundo escuro interno do campo de pesquisa (#121212) */
-    background-color: #121212;
-    /* Define a cor do texto digitado pelo usuário como branco */
-    color: #ffffff;
-    /* Cria uma borda fina cinza escura ao redor do campo (#303030) */
-    border: 1px solid #303030;
-    /* Remove a borda do lado direito para não ficar uma linha dupla colada no botão */
-    border-right: none;
-    /* Arredonda APENAS os cantos superior-esquerdo e inferior-esquerdo (40px) */
-    border-radius: 40px 0 0 40px;
-    /* Define a cor azul do YouTube quando o usuário clica para digitar */
-    outline-color: #1c62b9;
-}
-
-/* Seleciona o ícone de teclado virtual dentro da barra */
-.keyboard--icon {
-    /* Puxa o ícone 32px para a esquerda para ele entrar dentro do campo de texto */
-    margin-left: -32px;
-    /* Adiciona 12px de espaço à direita para ele não colar no botão da lupa */
-    margin-right: 12px;
-    /* Define a cor cinza clara do ícone no tema escuro */
-    color: #aaaaaa;
-    /* Define o tamanho do ícone */
-    font-size: 16px;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-/* Seleciona o botão da lupa ao lado do campo de pesquisa */
-.button--search {
-    /* Define a largura fixa do botão de lupa */
-    width: 64px;
-    /* Define a mesma altura de 40px do input */
-    height: 40px;
-    /* Cria a mesma borda fina cinza escura (#303030) */
-    border: 1px solid #303030;
-    /* Define o fundo cinza escuro característico do botão de busca (#222222) */
-    background-color: #222222;
-    /* Define a cor do ícone da lupa como branco */
-    color: #ffffff;
-    /* Define o tamanho do ícone da lupa */
-    font-size: 16px;
-    /* Arredonda APENAS os cantos superior-direito e inferior-direito (40px) */
-    border-radius: 0 40px 40px 0;
-    /* Transforma a setinha do mouse em "mãozinha" ao passar por cima */
-    cursor: pointer;
-}
-
-/* Seleciona o botão circular do microfone */
-.mic--topo {
-    /* Define a largura do círculo de fundo do microfone */
-    width: 40px;
-    /* Define a altura do círculo de fundo do microfone */
-    height: 40px;
-    /* Remove a borda padrão que todo botão HTML possui */
-    border: none;
-    /* Transforma o quadrado de 40x40px em um círculo perfeito */
-    border-radius: 50%;
-    /* Define o fundo cinza escuro do botão de microfone (#272727) */
-    background-color: #272727;
-    /* Adiciona um espaço de 16px à esquerda para separar do botão de lupa */
-    margin-left: 16px;
-    /* Define a cor do ícone como branco */
-    color: #ffffff;
-    /* Define o tamanho do ícone dentro do círculo */
-    font-size: 16px;
-    /* Ativa o Flexbox para centralizar o desenho do microfone dentro do círculo */
-    display: flex;
-    /* Centraliza o ícone na vertical */
-    align-items: center;
-    /* Centraliza o ícone na horizontal */
-    justify-content: center;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-/* Seleciona o bloco da direita (botão Criar, sino e avatar) */
-.topo--rigth {
-    /* Ativa o Flexbox para colocar os três itens lado a lado */
-    display: flex;
-    /* Centraliza todos os itens na vertical */
-    align-items: center;
-    /* Cria um espaçamento automático de 12px entre cada item */
-    gap: 12px;
-}
-
-/* Seleciona o botão "+ Criar" */
-.btn--criar {
-    /* Ativa o Flexbox para alinhar o sinal de "+" e a palavra "Criar" lado a lado */
-    display: flex;
-    /* Centraliza o ícone e o texto na vertical */
-    align-items: center;
-    /* Cria um espaço de 8px entre o sinal de "+" e a palavra "Criar" */
+    justify-content: space-between; /* Empurra esquerda, centro e direita para as pontas */
     gap: 8px;
-    /* Define a altura do botão */
-    height: 36px;
-    /* Define o espaçamento interno: 0 em cima/baixo e 16px nas laterais */
-    padding: 0 16px;
-    /* Remove a borda padrão do botão */
-    border: none;
-    /* Arredonda os cantos para formar uma pílula igual ao YouTube */
-    border-radius: 20px;
-    /* Define o fundo cinza escuro do botão Criar (#272727) */
-    background-color: #272727;
-    /* Define a cor do texto e do ícone como branco */
-    color: #ffffff;
-    /* Define o tamanho da letra */
-    font-size: 14px;
-    /* Deixa a fonte levemente em negrito (medium) */
-    font-weight: 500;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
 }
 
-/* Seleciona o botão circular do sino de notificações */
-.btn--notificacao {
-    /* Define a largura do círculo */
-    width: 40px;
-    /* Define a altura do círculo */
-    height: 40px;
-    /* Remove a borda padrão do botão */
-    border: none;
-    /* Transforma o botão em um círculo perfeito */
-    border-radius: 50%;
-    /* Deixa o fundo transparente */
-    background-color: transparent;
-    /* Define a cor do sino como branco */
-    color: #ffffff;
-    /* Define o tamanho do ícone do sino */
-    font-size: 20px;
-    /* Ativa o Flexbox para centralizar o sino dentro do círculo */
-    display: flex;
-    /* Centraliza na vertical */
-    align-items: center;
-    /* Centraliza na horizontal */
-    justify-content: center;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-/* Seleciona o círculo de perfil do usuário */
-.avatar--usuario {
-    /* Define a largura do círculo do perfil */
-    width: 32px;
-    /* Define a altura do círculo do perfil */
-    height: 32px;
-    /* Transforma o quadrado em um círculo perfeito */
-    border-radius: 50%;
-    /* Define a cor de fundo verde-azulada igual à sua imagem de referência */
-    background-color: #00897b;
-    /* Define a cor da letra "A" como branca */
-    color: #ffffff;
-    /* Define o tamanho da letra */
-    font-size: 15px;
-    /* Deixa a letra levemente em negrito */
-    font-weight: 500;
-    /* Ativa o Flexbox para centralizar a letra "A" no meio da bolinha */
-    display: flex;
-    /* Centraliza na vertical */
-    align-items: center;
-    /* Centraliza na horizontal */
-    justify-content: center;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-/* Efeito quando o usuário passa o mouse sobre o botão da lupa */
-.button--search:hover {
-    /* Clareia levemente o fundo do botão no tema escuro */
-    background-color: #303030;
-}
-
-/* Efeito quando o usuário passa o mouse sobre o microfone ou o botão "+ Criar" */
-.mic--topo:hover,
-.btn--criar:hover {
-    /* Clareia levemente o fundo cinza escuro dos dois botões */
-    background-color: #3d3d3d;
-}
-
-/* Efeito quando o usuário passa o mouse sobre o sino de notificações */
-.btn--notificacao:hover {
-    /* Faz aparecer um círculo cinza escuro suave ao passar o mouse */
-    background-color: #272727;
-}
-
-/* Efeito quando o usuário passa o mouse sobre o ícone de teclado */
-.keyboard--icon:hover {
-    /* Deixa o ícone do teclado branco brilhante */
-    color: #ffffff;
-}
-
-/* Seleciona o bloco completo da logo (ícone + texto + BR) */
-/* Seleciona o bloco completo da logo (SVG + BR) */
-.logo--youtube {
-    /* Ativa o Flexbox para alinhar o SVG e a sigla "BR" lado a lado */
-    display: flex;
-    /* Alinha os itens no topo para que o "BR" fique no canto superior direito */
-    align-items: flex-start;
-    /* Adiciona 24px de espaço à esquerda para separar do menu hambúrguer */
-    margin-left: 24px;
-    /* Transforma o cursor em mãozinha ao passar o mouse */
-    cursor: pointer;
-}
-
-/* Seleciona o desenho SVG completo da logo */
-.logo--svg {
-    /* Garante que o SVG não diminua caso a tela fique menor */
-    flex-shrink: 0;
-}
-
-/* Seleciona a sigla "BR" no canto da logo */
-.logo--pais {
-    /* Define a cor cinza clara discreta */
-    color: #aaaaaa;
-    /* Define um tamanho de letra bem pequeno */
-    font-size: 10px;
-    /* Empurra o "BR" levemente para cima para ficar exato */
-    margin-top: -4px;
-    /* Adiciona 4px de espaço à esquerda para não colar na letra "e" */
-    margin-left: 4px;
-}
-
-/* ===== BARRA LATERAL (SIDEBAR) ===== */
-
-.sidebar {
-    position: fixed;
-    top: 56px;                      /* Ajuste se a altura do seu header for diferente */
-    left: 0;
-    width: 240px;
-    height: calc(100vh - 56px);
-    background-color: #0f0f0f;
-    padding: 12px 12px 24px 12px;
-    overflow-y: auto;               /* Permite rolar só o menu lateral */
-    box-sizing: border-box;
-}
-
-/* Barra de rolagem fina e discreta estilo YouTube */
-.sidebar::-webkit-scrollbar {
-    width: 8px;
-}
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-.sidebar::-webkit-scrollbar-thumb {
-    background-color: #717171;
-    border-radius: 4px;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar-section {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-/* Títulos "Subscriptions >" e "You >" (mais compactos e setinha próxima) */
-.sidebar-section-title {
+/* --- Bloco Esquerdo (Menu + Logo) --- */
+.topo--left {
     display: flex;
     align-items: center;
-    gap: 8px;                       /* Aproxima a setinha '>' do texto */
-    padding: 10px 12px;              /* Respiro vertical levemente menor */
-    color: #f1f1f1;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 10px;
 }
 
-.sidebar-section-title svg {
-    width: 16px;
-    height: 16px;
-}
-
-.sidebar-section-title:hover {
-    background-color: #272727;
-}
-
-/* Títulos "Explore" e "More from YouTube" */
-.sidebar-heading {
-    margin: 10px 06px 12px;
-    color: #f1f1f1;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-/* Cada item do menu (fonte e ícones levemente maiores e mais nítidos) */
-.sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 10px 12px; /* Aumentei o topo/fundo de 0 para 10px */
-    border-radius: 10px;
-    color: #f1f1f1;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 400;
-    height: 40px;
-    box-sizing: border-box;
-}
-
-.sidebar-link:hover {
-    background-color: #272727;
-}
-
-.sidebar-link.active {
-    background-color: #272727;
-    font-weight: 500;
-}
-
-/* Ícones SVG um pouco maiores (24px no lugar de 22px) */
-.sidebar-link .icon svg {
-    width: 24px;
-    height: 24px;
-}
-
-.sidebar-link .icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-/* Texto com reticências (...) quando for muito longo */
-.sidebar-link .label {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-}
-
-/* Avatar circular dos canais inscritos */
-.channel-avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: #ffffff;
-    flex-shrink: 0;
-}
-
-/* Bolinha azul de conteúdo novo nas inscrições */
-.live-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background-color: #3ea6ff;
-    flex-shrink: 0;
-}
-
-/* Linha divisória */
-.sidebar-divider {
-    border: none;
-    border-top: 1px solid #3f3f3f;
-    margin: 12px 0;
-}
-
-/* Rodapé */
-.sidebar-footer {
-    padding: 4px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-}
-
-.footer-links a {
-    color: #aaaaaa;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.footer-links a:hover {
-    color: #f1f1f1;
-}
-
-.footer-copy {
-    margin: 4px 0 0 0;
-    color: #717171;
-    font-size: 12px;
-}
-
-.sidebar-nav {
-    display: flex;          /* Ativa o Flexbox */
-    flex-direction: column; /* Empilha os itens na vertical (um embaixo do outro) */
-    gap: 4px;               /* Espaçamento pequeno entre cada link */
-}
-
-.sidebar-link {
-    display: flex;          /* Alinha ícone e texto lado a lado */
-    align-items: center;    /* Centraliza ícone e texto verticalmente */
-    gap: 24px;              /* Distância entre o ícone e o texto */
-    padding: 10px 12px;     /* Área clicável confortável */
-    border-radius: 10px;    /* Cantos arredondados estilo YouTube */
-    color: #f1f1f1;         /* Texto claro */
-    text-decoration: none;  /* Remove o sublinhado padrão de link */
-    font-size: 14px;
-}
-
-/* Efeito quando o mouse passa por cima */
-.sidebar-link:hover {
-    background-color: #272727;
-}
-
-/* Destaque do item selecionado (Início) */
-.sidebar-link.active {
-    background-color: #272727;
-    font-weight: 500;
-}
-
-/* Linha cinza que separa os blocos de menu */
-.sidebar-divider {
-    border: none;
-    border-top: 1px solid #3f3f3f;
-    margin: 12px 0;
-}/* ===== BARRA LATERAL (SIDEBAR) ===== */
-.sidebar {
-    position: fixed;
-    top: 56px;                      /* Começa logo abaixo do header */
-    left: 0;
-    width: 240px;
-    height: calc(100vh - 56px);     /* Ocupa o restante da altura da tela */
-    background-color: #0f0f0f;
-    padding: 12px 12px 24px 12px;
-    overflow-y: hidden;             /* Esconde a barra de rolagem por padrão */
-    scrollbar-gutter: stable;       /* Evita que o menu "pule" quando a barra aparecer */
-    box-sizing: border-box;
-}
-
-/* Só mostra a barra de rolagem quando o mouse estiver sobre o menu */
-.sidebar:hover {
-    overflow-y: auto;
-}
-
-/* Barra de rolagem fina e discreta estilo YouTube */
-.sidebar::-webkit-scrollbar {
-    width: 8px;
-}
-
-.sidebar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-    background-color: transparent;
-    border-radius: 4px;
-}
-
-.sidebar:hover::-webkit-scrollbar-thumb {
-    background-color: #717171;
-}
-
-/* Empilha as seções na vertical */
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Cada bloco de menu (sem espaço extra entre os links) */
-.sidebar-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-/* Títulos "Subscriptions >" e "You >" */
-.sidebar-section-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    color: #f1f1f1;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 10px;
-}
-
-.sidebar-section-title svg {
-    width: 16px;
-    height: 16px;
-}
-
-.sidebar-section-title:hover {
-    background-color: #272727;
-}
-
-/* Títulos "Explore" e "More from YouTube" */
-.sidebar-heading {
-    margin: 4px 0 4px 12px;
-    color: #f1f1f1;
-    font-size: 16px;
-    font-weight: 500;               /* Menos grosso, mais próximo do original */
-}
-
-/* Cada item do menu (alinhamento ícone + texto) */
-.sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 24px;                      /* Distância entre ícone e texto igual ao original */
-    padding: 0 12px;                /* Padding lateral exato */
-    border-radius: 10px;
-    color: #f1f1f1;
-    text-decoration: none;
-    font-size: 14px;
-    height: 40px;
-    box-sizing: border-box;
-}
-
-/* Efeito quando o mouse passa por cima */
-.sidebar-link:hover {
-    background-color: #272727;
-}
-
-/* Destaque do item selecionado (Home) */
-.sidebar-link.active {
-    background-color: #272727;
-    font-weight: 500;
-}
-
-/* Controle do tamanho dos ícones SVG */
-.sidebar-link .icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-}
-
-.sidebar-link .icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-/* Texto com reticências (...) quando for muito longo */
-.sidebar-link .label {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-}
-
-/* Avatar circular dos canais inscritos */
-.channel-avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: #ffffff;
-    flex-shrink: 0;
-}
-
-/* Bolinha azul de conteúdo novo nas inscrições */
-.live-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background-color: #3ea6ff;
-    flex-shrink: 0;
-}
-
-/* Linha cinza divisória mais suave */
-.sidebar-divider {
-    border: none;
-    border-top: 1px solid #303030;  /* Contraste mais discreto */
-    margin: 16px -12px;
-}
-
-/* Rodapé da barra lateral */
-.sidebar-footer {
-    padding: 4px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-}
-
-/* Links do rodapé ligeiramente mais claros e encorpados */
-.footer-links a {
-    color: #aaaaaa;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.footer-links a:hover {
-    color: #f1f1f1;
-}
-
-.footer-copy {
-    margin: 4px 0 0 0;
-    color: #717171;
-    font-size: 12px;
-}
-
-/* ===== BOTÃO SHOW MORE / SHOW LESS (EXPLORE) ===== */
-.explore-more {
-    display: none;                  /* Começa recolhido, igual ao YouTube */
-    flex-direction: column;
-}
-
-.explore-more.open {
-    display: flex;                  /* Mostra os itens quando tiver a classe .open */
-}
-
-/* Remove o fundo branco e a borda padrão do <button> */
-.sidebar-toggle-btn {
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    font-family: inherit;
-    text-align: left;
-    color: #f1f1f1;
-}
-
-/* Mantém o efeito hover escuro igual aos outros links */
-.sidebar-toggle-btn:hover {
-    background-color: #272727;
-}
-
-/* Gira a setinha suavemente quando abrir */
-#toggle-explore-icon {
-    transition: transform 0.2s ease;
-}
-
-.sidebar-toggle-btn.open #toggle-explore-icon {
-    transform: rotate(180deg);
-}
-
-/* ===== ÁREA PRINCIPAL ===== */
-.main-content {
-    margin-left: 240px;             /* Mesma largura da sidebar */
-    margin-top: 56px;               /* Mesma altura do header */
-    padding: 0 24px 40px 24px;
-    background-color: #0f0f0f;
-    min-height: calc(100vh - 56px);
-    box-sizing: border-box;
-}
-
-/* Barra de categorias em pílulas */
-.categories-bar {
-    position: sticky;               /* Fica fixa no topo ao rolar os vídeos */
-    top: 56px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-    background-color: #0f0f0f;
-    overflow-x: auto;               /* Permite rolar horizontalmente se faltar espaço */
-    scrollbar-width: none;          /* Esconde a barra no Firefox */
-}
-
-/* Esconde a barra de rolagem horizontal no Chrome/Edge */
-.categories-bar::-webkit-scrollbar {
-    display: none;
-}
-
-/* Cada botão (pílula) */
-.category-chip {
-    background-color: #272727;
-    color: #f1f1f1;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 500;
-    font-family: inherit;
-    white-space: nowrap;            /* Impede que o texto quebre em 2 linhas */
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-    flex-shrink: 0;
-}
-
-.category-chip:hover {
-    background-color: #3f3f3f;
-}
-
-/* Estilo da pílula selecionada (branca com texto preto) */
-.category-chip.active {
-    background-color: #f1f1f1;
-    color: #0f0f0f;
-}
-
-/* ===== GRID DE VÍDEOS ===== */
-
-
-.video-card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    cursor: pointer;
-}
-
-/* Container da thumbnail em proporção 16:9 */
-.video-thumb {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 12px;
-    overflow: hidden;
-    background-color: #272727;
-}
-
-.video-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.2s ease;
-}
-
-.video-card:hover .video-thumb img {
-    transform: scale(1.03);
-}
-
-/* Etiqueta de duração no canto inferior direito */
-.video-duration {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 2px 6px;
-    border-radius: 4px;
-}
-
-/* Área de avatar + textos abaixo da thumbnail */
-.video-info {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.video-info .channel-avatar {
-    width: 36px;
-    height: 36px;
-    font-size: 12px;
-}
-
-.video-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.video-title {
-    margin: 0;
-    color: #f1f1f1;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.3;
-    /* Limita o título a no máximo 2 linhas com reticências (...) */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.video-channel,
-.video-stats {
-    margin: 0;
-    color: #aaaaaa;
-    font-size: 14px;
-    line-height: 1.3;
-}
-
-.video-channel:hover {
-    color: #f1f1f1;
-}
-
-/* ===== BASE (CELULAR / MOBILE FIRST) ===== */
-.sidebar {
-    display: none;                  /* Esconde a sidebar no celular */
-}
-
-/* Quando a sidebar recebe a classe "open" via JS, ela aparece por cima de tudo */
-.sidebar.open {
-    display: block;
-    position: fixed;
-    top: 56px;          /* Começa logo abaixo do topo */
-    left: 0;
-    height: calc(100vh - 56px);
-    z-index: 200;       /* Fica na frente dos vídeos e das categorias */
-    background-color: #0f0f0f;
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.7);
-    overflow-y: auto;              /* Permite rolar dentro do menu */
-    overscroll-behavior: contain;  /* Impede o scroll de vazar para o fundo */
-    touch-action: pan-y;           /* Libera o toque vertical só no menu */
-}
-
-.main-content {
-    margin-left: 0;                 /* Sem margem lateral no celular */
-    margin-top: 56px;
-    padding: 0 16px 40px 16px;
-}
-
-.videos-grid {
-    display: grid;
-    grid-template-columns: 1fr;     /* 1 coluna no celular */
-    gap: 24px 16px;
-    padding-top: 16px;
-}
-
-/* Remove o quadrado branco do botão hambúrguer */
 .menu-btn {
     background: transparent;
     border: none;
@@ -944,104 +61,170 @@ body {
     background-color: #272727;
 }
 
-/* Ajustes do topo no celular para não cortar nada */
-.topo {
-    padding: 0 12px;
-    gap: 8px;
+.icone--left {
+    color: #ffffff;
+    font-size: 18px;
 }
 
 .logo--youtube {
+    display: flex;
+    align-items: flex-start; /* Alinha a sigla "BR" no topo direito da logo */
     margin-left: 8px;
+    cursor: pointer;
 }
 
-/* Esconde itens extras da direita no celular se estiverem estourando */
-.btn--criar span {
-    display: none; /* No celular mostra só o ícone + */
+/* flex-shrink: 0 impede que o SVG encolha quando a tela fica estreita */
+.logo--svg {
+    flex-shrink: 0;
 }
 
+.logo--pais {
+    color: #aaaaaa;
+    font-size: 10px;
+    margin-top: -4px;
+    margin-left: 4px;
+}
+
+/* --- Bloco Central (Pesquisa + Microfone) --- */
+.topo--center {
+    display: flex;
+    align-items: center;
+    flex: 1;          /* Cresce para preencher o espaço livre no meio do cabeçalho */
+    max-width: 640px;
+}
+
+.search--topo {
+    flex: 1;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
+    background-color: #121212;
+    color: #ffffff;
+    border: 1px solid #303030;
+    border-right: none; /* Evita borda dupla ao encostar no botão de lupa */
+    border-radius: 40px 0 0 40px;
+    outline-color: #1c62b9;
+}
+
+/* Margem negativa puxa o ícone de teclado para dentro da barra de pesquisa */
 .keyboard--icon {
-    display: none; /* Teclado virtual não faz sentido no celular */
+    display: none; /* Oculto no mobile, exibido novamente no desktop */
+    margin-left: -32px;
+    margin-right: 12px;
+    color: #aaaaaa;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-/* Trava a rolagem da página de fundo quando o menu estiver aberto */
-body.menu-aberto {
-  overflow: hidden;
-  touch-action: none; /* Ajuda a evitar o "scroll elástico" no celular */
+.keyboard--icon:hover {
+    color: #ffffff;
 }
 
-/* ===== TABLET (A PARTIR DE 768px) ===== */
-@media (min-width: 768px) {
-    .videos-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 colunas */
-    }
+.button--search {
+    width: 64px;
+    height: 40px;
+    border: 1px solid #303030;
+    background-color: #222222;
+    color: #ffffff;
+    font-size: 16px;
+    border-radius: 0 40px 40px 0;
+    cursor: pointer;
 }
 
-@media (max-width: 768px) {
-    /* 1. Reduz o respiro lateral do topo para ganhar espaço */
-    .topo {
-        padding: 0 12px;
-    }
-
-    /* 2. Esconde o que só faz sentido no desktop dentro da busca */
-    .search--topo,
-    .keyboard--icon,
-    .mic--topo {
-        display: none;
-    }
-
-    /* 3. Faz o bloco central parar de esticar e ficar colado na direita */
-    .topo--center {
-        flex: 0;
-        margin-left: auto; /* Empurra a lupa para o canto direito */
-    }
-
-    /* 4. Transforma o botão da lupa em um ícone limpo (sem borda de caixa de texto) */
-    .button--search {
-        background: transparent;
-        border: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-    }
-
-    /* 5. Esconde o botão "Create" no mobile para não apertar os ícones */
-    .btn--criar {
-        display: none;
-    }
-
-    /* 6. Aproxima o bloco da direita da lupa */
-    .topo--rigth {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
+.button--search:hover {
+    background-color: #303030;
 }
 
-/* ===== DESKTOP (A PARTIR DE 1024px) ===== */
-@media (min-width: 1024px) {
-    .sidebar {
-        display: block;             /* Volta a mostrar a sidebar no PC */
-    }
-
-    .main-content {
-        margin-left: 240px;         /* Volta o espaço para a sidebar */
-        padding: 0 24px 40px 24px;
-    }
-
-    .videos-grid {
-        grid-template-columns: repeat(3, 1fr); /* 3 colunas */
-    }
+.mic--topo {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #272727;
+    margin-left: 16px;
+    color: #ffffff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
-/* Container do botão Criar + Dropdown */
+.mic--topo:hover {
+    background-color: #3d3d3d;
+}
+
+/* --- Bloco Direito (Criar + Sino + Avatar) --- */
+.topo--right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn--criar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #272727;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn--criar:hover {
+    background-color: #3d3d3d;
+}
+
+.btn--criar span {
+    display: none; /* No mobile fica só o "+"; o texto volta no desktop */
+}
+
+.btn--notificacao {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn--notificacao:hover {
+    background-color: #272727;
+}
+
+.avatar--usuario {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #00897b;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* --- Dropdown do botão Criar --- */
 .criar-container {
-    position: relative;
+    position: relative; /* Referência de posicionamento para o .criar-dropdown */
 }
 
 .criar-dropdown {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 8px); /* Posiciona logo abaixo do botão com 8px de respiro */
     right: 0;
     min-width: 190px;
     background-color: #282828;
@@ -1065,13 +248,446 @@ body.menu-aberto {
     font-size: 14px;
 }
 
+.dropdown-item:hover {
+    background-color: #3e3e3e;
+}
+
 .dropdown-item svg {
     width: 22px;
     height: 22px;
     flex-shrink: 0;
-    fill: none; /* Garante que os ícones continuem vazados */
+    fill: none;
 }
 
-.dropdown-item:hover {
-    background-color: #3e3e3e;
+/* =========================================
+   3. BARRA LATERAL (SIDEBAR)
+   ========================================= */
+.sidebar {
+    display: none; /* Abordagem Mobile First: oculta em telas pequenas por padrão */
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 56px); /* Ocupa toda a altura abaixo do cabeçalho */
+    background-color: #0f0f0f;
+    padding: 12px 12px 24px 12px;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;   /* Reserva espaço da scrollbar para o menu não "pular" */
+}
+
+/* Exibida no mobile sobre o conteúdo quando ativada via JavaScript */
+.sidebar.open {
+    display: block;
+    z-index: 200;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.7);
+    overflow-y: auto;
+    overscroll-behavior: contain; /* Evita que a rolagem passe para a página atrás */
+    touch-action: pan-y;
+}
+
+/* Exibe a barra de rolagem apenas ao passar o mouse */
+.sidebar:hover {
+    overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 4px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background-color: #717171;
+}
+
+.sidebar-nav,
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.sidebar-section-title svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sidebar-section-title:hover {
+    background-color: #272727;
+}
+
+.sidebar-heading {
+    margin: 4px 0 4px 12px;
+    color: #f1f1f1;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 12px;
+    height: 40px;
+    border-radius: 10px;
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #272727;
+}
+
+.sidebar-link.active {
+    font-weight: 500;
+}
+
+.sidebar-link .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.sidebar-link .icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Corta textos longos com "..." em uma única linha */
+.sidebar-link .label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.channel-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.live-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #3ea6ff;
+    flex-shrink: 0;
+}
+
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid #303030;
+    margin: 16px -12px; /* Margem negativa faz a linha encostar nas bordas da sidebar */
+}
+
+/* Seção expansível "Show more / Show less" */
+.explore-more {
+    display: none;
+    flex-direction: column;
+}
+
+.explore-more.open {
+    display: flex;
+}
+
+.sidebar-toggle-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    color: #f1f1f1;
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: #272727;
+}
+
+#toggle-explore-icon {
+    transition: transform 0.2s ease;
+}
+
+.sidebar-toggle-btn.open #toggle-explore-icon {
+    transform: rotate(180deg); /* Inverte a seta para cima ao expandir */
+}
+
+/* Rodapé da sidebar */
+.sidebar-footer {
+    padding: 4px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+.footer-links a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.footer-links a:hover {
+    color: #f1f1f1;
+}
+
+.footer-copy {
+    margin-top: 4px;
+    color: #717171;
+    font-size: 12px;
+}
+
+/* =========================================
+   4. ÁREA PRINCIPAL E CATEGORIAS
+   ========================================= */
+.main-content {
+    margin-left: 0;
+    margin-top: 56px;
+    padding: 0 16px 40px 16px;
+    background-color: #0f0f0f;
+    min-height: calc(100vh - 56px);
+}
+
+/* position: sticky mantém os filtros presos logo abaixo do topo ao rolar */
+.categories-bar {
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    background-color: #0f0f0f;
+    overflow-x: auto;
+    scrollbar-width: none; /* Oculta scrollbar horizontal no Firefox */
+}
+
+.categories-bar::-webkit-scrollbar {
+    display: none; /* Oculta scrollbar horizontal no Chrome/Edge */
+}
+
+.category-chip {
+    background-color: #272727;
+    color: #f1f1f1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.category-chip:hover {
+    background-color: #3f3f3f;
+}
+
+.category-chip.active {
+    background-color: #f1f1f1;
+    color: #0f0f0f;
+}
+
+/* =========================================
+   5. GRADE E CARDS DE VÍDEO
+   ========================================= */
+.videos-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão mobile: 1 coluna */
+    gap: 24px 16px;
+    padding-top: 16px;
+}
+
+.video-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+}
+
+/* aspect-ratio: 16 / 9 mantém a proporção exata de vídeo em qualquer largura de tela */
+.video-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #272727;
+}
+
+/* object-fit: cover preenche a thumbnail sem distorcer a imagem */
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.video-card:hover .video-thumb img {
+    transform: scale(1.03);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.video-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.video-info .channel-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.video-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0; /* Permite truncar/quebrar texto corretamente dentro do Flexbox */
+}
+
+/* -webkit-line-clamp limita o título a 2 linhas com reticências ao final */
+.video-title {
+    color: #f1f1f1;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-channel,
+.video-stats {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.video-channel:hover {
+    color: #f1f1f1;
+}
+
+/* =========================================
+   6. RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================= */
+
+/* Ajustes para telas pequenas (até 768px) */
+@media (max-width: 768px) {
+    .search--topo,
+    .keyboard--icon,
+    .mic--topo,
+    .btn--criar {
+        display: none;
+    }
+
+    .topo--center {
+        flex: 0;
+        margin-left: auto; /* Empurra apenas o ícone da lupa para a direita */
+    }
+
+    .button--search {
+        background: transparent;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+
+    .topo--right {
+        gap: 8px;
+    }
+}
+
+/* Tablet (a partir de 768px): 2 colunas */
+@media (min-width: 768px) {
+    .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop (a partir de 1024px): sidebar fixa e 3 colunas */
+@media (min-width: 1024px) {
+    .topo {
+        padding: 0 24px;
+    }
+
+    .logo--youtube {
+        margin-left: 24px;
+    }
+
+    .sidebar {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 240px; /* Compensa a largura da sidebar fixa */
+        padding: 0 24px 40px 24px;
+    }
+
+    .videos-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .btn--criar span {
+        display: inline;
+    }
+
+    .keyboard--icon {
+        display: inline-block;
+    }
 }
