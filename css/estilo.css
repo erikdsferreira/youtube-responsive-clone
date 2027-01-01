@@ -635,6 +635,31 @@ body.menu-aberto {
         display: none;
     }
 
+    /* ===== MODO BUSCA ATIVA NO MOBILE ===== */
+    /* Esconde a logo/menu e os ícones da direita para liberar espaço */
+    .topo.search-ativa .topo--left,
+    .topo.search-ativa .topo--right {
+        display: none;
+    }
+
+    /* Faz o bloco central ocupar 100% da largura do cabeçalho */
+    .topo.search-ativa .topo--center {
+        flex: 1;
+        margin-left: 0;
+        gap: 8px;
+    }
+
+    /* Mostra o botão de voltar e o campo de texto */
+    .topo.search-ativa .back-search-btn {
+        display: flex;
+    }
+
+    .topo.search-ativa .search--topo {
+        display: block;
+        border-right: 1px solid #303030;
+        border-radius: 40px; /* Arredonda todos os cantos no mobile */
+    }
+
     .topo--center {
         flex: 0;
         margin-left: auto; /* Empurra apenas o ícone da lupa para a direita */
@@ -690,4 +715,24 @@ body.menu-aberto {
     .keyboard--icon {
         display: inline-block;
     }
+}
+
+/* Botão de voltar da busca mobile (oculto por padrão no desktop) */
+.back-search-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.back-search-btn:hover {
+    background-color: #272727;
 }

@@ -76,3 +76,34 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
+// =========================================
+// 5. BUSCA EXPANSÍVEL NO MOBILE
+// =========================================
+const topo = document.querySelector('.topo');
+const searchBtn = document.getElementById('btn-search');
+const backSearchBtn = document.getElementById('back-search-btn');
+const searchInput = document.querySelector('.search--topo');
+
+if (topo && searchBtn && backSearchBtn && searchInput) {
+    // Ao clicar na lupa no mobile, expande a barra se ainda não estiver aberta
+    searchBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 768 && !topo.classList.contains('search-ativa')) {
+            topo.classList.add('search-ativa');
+            searchInput.focus(); // Já abre o teclado no celular
+        }
+    });
+
+    // Fecha a barra ao clicar na seta de voltar
+    backSearchBtn.addEventListener('click', () => {
+        topo.classList.remove('search-ativa');
+        searchInput.blur();
+    });
+
+    // Fecha automaticamente se a tela for redimensionada para desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && topo.classList.contains('search-ativa')) {
+            topo.classList.remove('search-ativa');
+        }
+    });
+}
